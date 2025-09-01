@@ -1,0 +1,29 @@
+# main yaml file for github action
+name: zero2production project
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  my_jobs:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+
+    steps:
+      - run: echo "Web programming in ${{ github.name }}"
+
+  my_jobs2:
+    name: Run testing
+    needs: [my_jobs]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check-out
+        uses: actions/checkout@v5.0.0
+      - run: cargo test
